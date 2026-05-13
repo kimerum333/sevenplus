@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sevenplus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sevenplus}
+      POSTGRES_USER: ${POSTGRES_USER:-sevenplus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sevenplus_local_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sevenplus-postgres-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sevenplus} -d ${POSTGRES_DB:-sevenplus}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sevenplus-postgres-data:
+

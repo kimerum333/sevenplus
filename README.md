@@ -29,3 +29,17 @@ sevenplus/
 
 초기 기획과 저장소 구조를 잡는 단계입니다. 자세한 기획은 [docs/product-plan.md](docs/product-plan.md)를 참고합니다.
 
+## 로컬 인프라
+
+로컬 개발 DB는 PostgreSQL 16과 `pgvector` 확장을 사용합니다.
+
+```bash
+cp .env.example .env
+docker compose --env-file .env -f infra/docker-compose.yml up -d
+```
+
+DB 초기화 시 `infra/postgres/init` 아래 SQL이 실행되며, 현재는 `vector` 확장을 활성화합니다.
+
+```bash
+docker compose --env-file .env -f infra/docker-compose.yml down
+```
